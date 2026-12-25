@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weixin-mp-mcp"
+version = "1.0.0"
+description = "微信公众号内容搜索与正文获取 MCP 服务（适配 2026-12 搜狗微信改版）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "weixin-mp-mcp contributors" }]
+keywords = ["mcp", "wechat", "weixin", "sogou", "mcp-server", "model-context-protocol"]
+classifiers = [
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "fastmcp>=2.10.0",
+    "requests>=2.32.3",
+]
+
+[project.scripts]
+weixin-mp-mcp = "weixin_mp_mcp.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+weixin_mp_mcp = ["py.typed"]
